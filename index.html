@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFree — Your Health. Totally Free. Forever.</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Calculate BMI, BMR, TDEE, Body Fat %, Ideal Weight, and Macros. Track meals and calories on a stunning, 2026-style, Apple-inspired glassmorphism single-page app. 100% free with no login or signup.">
+  <meta name="keywords" content="health calculators, calorie tracker, macro calculator, free fitness app, BMR, BMI, TDEE, body fat estimator, glassmorphism app">
+  <meta name="author" content="FitFree Team">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="FitFree — Your Health. Totally Free. Forever.">
+  <meta property="og:description" content="Stunning premium, client-side glassmorphism fitness calculators and calorie tracker. Absolutely free.">
+  <meta property="og:type" content="website">
+  
+  <!-- Premium Stylesheet Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      <span>FitFree</span>
+    </a>
+    
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#calculators">Calculators</a></li>
+      <li><a href="#tracker">Calorie Tracker</a></li>
+      <li><a href="#why-us">Why FitFree?</a></li>
+    </ul>
+    
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark theme">
+        <!-- Moon Icon (Dark Mode Active -> click to go light) -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <!-- Sun Icon (Light Mode Active -> click to go dark) -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-glow"></div>
+    <div class="hero-tag scroll-reveal">2026 Premium Release</div>
+    <h1 class="hero-title scroll-reveal delay-1">
+      <span>Your Health.</span>
+      <span>Totally Free. Forever.</span>
+    </h1>
+    <p class="hero-subtitle scroll-reveal delay-2">
+      Ditch expensive monthly fitness subscriptions. Calculate precise health metrics and log meals without accounts, ads, or hidden paywalls. Your data stays 100% private in your browser.
+    </p>
+    <div class="hero-ctas scroll-reveal delay-3">
+      <a href="#calculators" class="btn-glass primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="9" x2="15" y2="9"></line>
+          <line x1="9" y1="13" x2="15" y2="13"></line>
+          <line x1="9" y1="17" x2="15" y2="17"></line>
+        </svg>
+        Try Calculators
+      </a>
+      <a href="#tracker" class="btn-glass">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        Track My Calories
+      </a>
+    </div>
+  </header>
+
+  <!-- Health Calculators Section -->
+  <section id="calculators" class="section scroll-reveal">
+    <div class="section-header">
+      <h2 class="section-title">Professional Calculators</h2>
+      <p class="section-subtitle">Highly refined equations. Select Metric or Imperial units effortlessly. No reloads, instant result reveal.</p>
+    </div>
+    
+    <div class="calculators-container">
+      
+      <!-- BMI CALCULATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4.5 16.5c-1.5 1.25-2.5 3-2.5 5h20c0-2-1-3.75-2.5-5M12 2a4 4 0 100 8 4 4 0 000-8z"/>
+            <path d="M8 12a4 4 0 00-4 4h16a4 4 0 00-4-4H8z"/>
+          </svg>
+        </div>
+        <h3>BMI Calculator</h3>
+        <p class="calc-desc">Calculate your Body Mass Index to assess weight-to-height classification.</p>
+        
+        <form class="calc-form" id="bmi-form" onsubmit="event.preventDefault();">
+          <!-- Units switch -->
+          <div class="form-group">
+            <label>Unit System</label>
+            <div class="toggle-switch-container" id="bmi-unit-toggle">
+              <div class="toggle-option active" data-unit="metric">Metric (kg/cm)</div>
+              <div class="toggle-option" data-unit="imperial">Imperial (lbs/in)</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bmi-weight">Weight</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmi-weight" class="input-glass" placeholder="e.g. 70" required min="1" max="1000">
+              <span class="input-unit" id="bmi-weight-unit">kg</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bmi-height">Height</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmi-height" class="input-glass" placeholder="e.g. 175" required min="1" max="300">
+              <span class="input-unit" id="bmi-height-unit">cm</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-glass">Calculate BMI</button>
+        </form>
+        
+        <div class="calc-result" id="bmi-result">
+          <div class="result-val" id="bmi-val">0.0</div>
+          <div class="result-lbl" id="bmi-lbl">Normal Weight</div>
+          <p class="result-desc" id="bmi-desc">You are in a healthy weight range.</p>
+        </div>
+      </div>
+
+      <!-- BMR CALCULATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>BMR Calculator</h3>
+        <p class="calc-desc">Basal Metabolic Rate reveals calories burned at absolute physiological rest.</p>
+        
+        <form class="calc-form" id="bmr-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="toggle-switch-container" id="bmr-sex-toggle">
+              <div class="toggle-option active" data-val="male">Male</div>
+              <div class="toggle-option" data-val="female">Female</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Units</label>
+            <div class="toggle-switch-container" id="bmr-unit-toggle">
+              <div class="toggle-option active" data-unit="metric">Metric</div>
+              <div class="toggle-option" data-unit="imperial">Imperial</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bmr-age">Age</label>
+            <input type="number" id="bmr-age" class="input-glass" placeholder="years" required min="1" max="120">
+          </div>
+          
+          <div class="form-group">
+            <label for="bmr-weight">Weight</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmr-weight" class="input-glass" placeholder="Weight" required min="1" max="1000">
+              <span class="input-unit" id="bmr-weight-unit">kg</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bmr-height">Height</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmr-height" class="input-glass" placeholder="Height" required min="1" max="300">
+              <span class="input-unit" id="bmr-height-unit">cm</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-glass">Calculate BMR</button>
+        </form>
+        
+        <div class="calc-result" id="bmr-result">
+          <div class="result-val" id="bmr-val">0</div>
+          <div class="result-lbl">kcal / day</div>
+          <p class="result-desc">Daily physiological calorie baseline without movement.</p>
+        </div>
+      </div>
+
+      <!-- TDEE CALCULATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h3>TDEE Calculator</h3>
+        <p class="calc-desc">Total Daily Energy Expenditure: includes activity factor multiplier.</p>
+        
+        <form class="calc-form" id="tdee-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label for="tdee-bmr">Basal Metabolic Rate (BMR)</label>
+            <div class="input-wrapper">
+              <input type="number" id="tdee-bmr" class="input-glass" placeholder="e.g. 1600" required min="500" max="5000">
+              <span class="input-unit">kcal</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="tdee-activity">Activity Level</label>
+            <select id="tdee-activity" class="input-glass">
+              <option value="1.2">Sedentary (Office job, little/no exercise)</option>
+              <option value="1.375">Lightly Active (Light exercise 1-3 days/wk)</option>
+              <option value="1.55">Moderately Active (Moderate exercise 3-5 days/wk)</option>
+              <option value="1.725">Very Active (Hard exercise 6-7 days/wk)</option>
+              <option value="1.9">Extremely Active (Athletic job / twice daily training)</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-glass">Calculate TDEE</button>
+        </form>
+        
+        <div class="calc-result" id="tdee-result">
+          <div class="result-val" id="tdee-val">0</div>
+          <div class="result-lbl">Total kcal / day</div>
+          <p class="result-desc">Your daily calorie threshold to maintain current weight.</p>
+        </div>
+      </div>
+
+      <!-- BODY FAT ESTIMATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </div>
+        <h3>Body Fat % Estimator</h3>
+        <p class="calc-desc">Estimates your body composition based on U.S. Navy circumference parameters.</p>
+        
+        <form class="calc-form" id="bf-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="toggle-switch-container" id="bf-sex-toggle">
+              <div class="toggle-option active" data-val="male">Male</div>
+              <div class="toggle-option" data-val="female">Female</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Units</label>
+            <div class="toggle-switch-container" id="bf-unit-toggle">
+              <div class="toggle-option active" data-unit="metric">Metric (cm)</div>
+              <div class="toggle-option" data-unit="imperial">Imperial (in)</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bf-height">Height</label>
+            <div class="input-wrapper">
+              <input type="number" id="bf-height" class="input-glass" placeholder="Height" required min="50" max="300" step="0.1">
+              <span class="input-unit" id="bf-height-unit">cm</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bf-neck">Neck Circumference</label>
+            <div class="input-wrapper">
+              <input type="number" id="bf-neck" class="input-glass" placeholder="Neck" required min="10" max="100" step="0.1">
+              <span class="input-unit" id="bf-neck-unit">cm</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="bf-waist">Waist Circumference</label>
+            <div class="input-wrapper">
+              <input type="number" id="bf-waist" class="input-glass" placeholder="At navel" required min="30" max="250" step="0.1">
+              <span class="input-unit" id="bf-waist-unit">cm</span>
+            </div>
+          </div>
+          
+          <!-- Hips toggle dynamic section for Females -->
+          <div class="form-group" id="bf-hip-group" style="display: none;">
+            <label for="bf-hip">Hip Circumference</label>
+            <div class="input-wrapper">
+              <input type="number" id="bf-hip" class="input-glass" placeholder="Widest point" min="30" max="250" step="0.1">
+              <span class="input-unit" id="bf-hip-unit">cm</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-glass">Estimate Body Fat</button>
+        </form>
+        
+        <div class="calc-result" id="bf-result">
+          <div class="result-val" id="bf-val">0.0%</div>
+          <div class="result-lbl" id="bf-lbl">Estimated Body Fat</div>
+          <p class="result-desc" id="bf-desc">Accuracy depends heavily on precise measurement placement.</p>
+        </div>
+      </div>
+
+      <!-- IDEAL WEIGHT CALCULATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+        </div>
+        <h3>Ideal Weight</h3>
+        <p class="calc-desc">Displays healthy weight ranges based on standard BMI thresholds & Devine's Formula.</p>
+        
+        <form class="calc-form" id="iw-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="toggle-switch-container" id="iw-sex-toggle">
+              <div class="toggle-option active" data-val="male">Male</div>
+              <div class="toggle-option" data-val="female">Female</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Units</label>
+            <div class="toggle-switch-container" id="iw-unit-toggle">
+              <div class="toggle-option active" data-unit="metric">Metric</div>
+              <div class="toggle-option" data-unit="imperial">Imperial</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="iw-height">Height</label>
+            <div class="input-wrapper">
+              <input type="number" id="iw-height" class="input-glass" placeholder="Height" required min="50" max="300">
+              <span class="input-unit" id="iw-height-unit">cm</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-glass">Calculate Ranges</button>
+        </form>
+        
+        <div class="calc-result" id="iw-result">
+          <div class="result-val" id="iw-val">--</div>
+          <div class="result-lbl">Ideal Range</div>
+          <p class="result-desc" id="iw-desc">Based on healthy medical parameters.</p>
+        </div>
+      </div>
+
+      <!-- MACRO SPLIT CALCULATOR CARD -->
+      <div class="glass-card calc-card scroll-reveal">
+        <div class="calc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2v20M2 12h20"/>
+          </svg>
+        </div>
+        <h3>Macro Split</h3>
+        <p class="calc-desc">Calculates target protein, carbohydrate, and fat levels in daily grams based on fitness goals.</p>
+        
+        <form class="calc-form" id="macro-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label for="macro-calories">Daily Calorie Target</label>
+            <div class="input-wrapper">
+              <input type="number" id="macro-calories" class="input-glass" placeholder="e.g. 2000" required min="500" max="8000">
+              <span class="input-unit">kcal</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="macro-goal">Fitness Goal</label>
+            <select id="macro-goal" class="input-glass">
+              <option value="lose">Fat Loss (High Protein / Lower Carb)</option>
+              <option value="maintain">Maintenance (Balanced Nutrition)</option>
+              <option value="gain">Muscle Gain (High Carb / Moderate Protein)</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-glass">Calculate Macros</button>
+        </form>
+        
+        <div class="calc-result" id="macro-result">
+          <div class="macros-progress-summary" style="margin-top:0.5rem; margin-bottom:1rem;">
+            <div class="macro-box">
+              <div class="macro-box-val" id="macro-p">0g</div>
+              <div class="macro-box-lbl">Protein</div>
+            </div>
+            <div class="macro-box">
+              <div class="macro-box-val" id="macro-c">0g</div>
+              <div class="macro-box-lbl">Carbs</div>
+            </div>
+            <div class="macro-box">
+              <div class="macro-box-val" id="macro-f">0g</div>
+              <div class="macro-box-lbl">Fat</div>
+            </div>
+          </div>
+          <p class="result-desc" id="macro-desc">Balanced nutrition for your targeted fitness outcome.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Calorie & Meal Tracker Section -->
+  <section id="tracker" class="section scroll-reveal">
+    <div class="section-header">
+      <h2 class="section-title">Calorie & Meal Tracker</h2>
+      <p class="section-subtitle">No accounts, no cloud sync delay. Everything persists locally inside your web browser. Set calorie bounds, add meals, and visualize progress instantly.</p>
+    </div>
+    
+    <div class="tracker-grid">
+      
+      <!-- Calorie progress dashboard -->
+      <div class="glass-card progress-card scroll-reveal">
+        <h3>Daily Total</h3>
+        <div class="progress-ring-wrapper">
+          <svg class="progress-ring">
+            <circle class="progress-ring-circle-bg" cx="120" cy="120" r="100"></circle>
+            <circle class="progress-ring-circle" id="progress-circle" cx="120" cy="120" r="100"></circle>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-number" id="progress-val">0</span>
+            <span class="progress-label">Kcal Consumed</span>
+          </div>
+        </div>
+        
+        <div class="progress-limit" id="goal-status-text">
+          Goal: 2000 kcal / 2000 remaining
+        </div>
+        
+        <!-- Daily Goal setting -->
+        <form class="goal-setter" id="goal-setter-form" onsubmit="event.preventDefault();">
+          <div class="form-group" style="flex:1;">
+            <div class="input-wrapper">
+              <input type="number" id="daily-kcal-goal" class="input-glass" value="2000" min="500" max="10000" style="padding: 0.7rem 1rem;">
+              <span class="input-unit">kcal Goal</span>
+            </div>
+          </div>
+          <button type="submit" class="btn-glass" style="padding:0 1.2rem;">Set</button>
+        </form>
+        
+        <!-- Macros dashboard summary -->
+        <div class="macros-progress-summary">
+          <div class="macro-box">
+            <div class="macro-box-val" id="tracker-p">0g</div>
+            <div class="macro-box-lbl">Protein</div>
+            <div class="macro-mini-bar">
+              <div class="macro-mini-bar-fill" id="tracker-p-bar"></div>
+            </div>
+          </div>
+          <div class="macro-box">
+            <div class="macro-box-val" id="tracker-c">0g</div>
+            <div class="macro-box-lbl">Carbs</div>
+            <div class="macro-mini-bar">
+              <div class="macro-mini-bar-fill" id="tracker-c-bar"></div>
+            </div>
+          </div>
+          <div class="macro-box">
+            <div class="macro-box-val" id="tracker-f">0g</div>
+            <div class="macro-box-lbl">Fat</div>
+            <div class="macro-mini-bar">
+              <div class="macro-mini-bar-fill" id="tracker-f-bar"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Quick add menu (high-fidelity design feature) -->
+        <div style="width:100%; margin-top:2.5rem; text-align:left;">
+          <h4 style="font-size:0.95rem; text-transform:uppercase; color:var(--text-secondary); margin-bottom:1rem; letter-spacing:0.05em;">Quick-Add Common Foods</h4>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn-glass quick-food-btn" data-name="Boiled Eggs (2)" data-kcal="155" data-p="13" data-c="1.1" data-f="11" style="font-size:0.8rem; padding:0.4rem 1rem; border-radius:10px;">🍳 Eggs (155 cal)</button>
+            <button class="btn-glass quick-food-btn" data-name="Chicken Breast (150g)" data-kcal="250" data-p="46" data-c="0" data-f="5" style="font-size:0.8rem; padding:0.4rem 1rem; border-radius:10px;">🍗 Chicken (250 cal)</button>
+            <button class="btn-glass quick-food-btn" data-name="Oatmeal with Honey" data-kcal="320" data-p="10" data-c="56" data-f="6" style="font-size:0.8rem; padding:0.4rem 1rem; border-radius:10px;">🥣 Oatmeal (320 cal)</button>
+            <button class="btn-glass quick-food-btn" data-name="White Rice (200g)" data-kcal="260" data-p="5" data-c="57" data-f="0.5" style="font-size:0.8rem; padding:0.4rem 1rem; border-radius:10px;">🍚 Rice (260 cal)</button>
+            <button class="btn-glass quick-food-btn" data-name="Whey Protein Shake" data-kcal="140" data-p="25" data-c="3" data-f="2" style="font-size:0.8rem; padding:0.4rem 1rem; border-radius:10px;">🥛 Whey Shake (140 cal)</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Calorie Input Form and Meal Breakdown Lists -->
+      <div class="tracker-meals-panel">
+        
+        <!-- Add Food Form -->
+        <div class="glass-card scroll-reveal">
+          <h3 style="margin-bottom:1.5rem;">Add Food Entry</h3>
+          
+          <form class="calc-form" id="add-food-form" onsubmit="event.preventDefault();">
+            <div class="add-food-card">
+              <div class="form-group">
+                <label for="food-name">Food Name</label>
+                <input type="text" id="food-name" class="input-glass" placeholder="e.g. Avocado Toast" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="food-kcal">Calories</label>
+                <input type="number" id="food-kcal" class="input-glass" placeholder="kcal" required min="1" max="5000">
+              </div>
+              
+              <div class="form-group">
+                <label for="food-meal">Meal Type</label>
+                <select id="food-meal" class="input-glass">
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                  <option value="snacks">Snacks</option>
+                </select>
+              </div>
+              
+              <button type="submit" class="btn-glass" style="height: 48px; border-radius: 14px; width:48px; display:flex; justify-content:center; padding:0;" aria-label="Add entry">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Optional Macro entry (Collapsible/Underneath) -->
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 0.5rem;">
+              <div class="form-group">
+                <label for="food-protein" style="font-size:0.75rem;">Protein (g)</label>
+                <input type="number" id="food-protein" class="input-glass" placeholder="Opt." min="0" max="500">
+              </div>
+              <div class="form-group">
+                <label for="food-carbs" style="font-size:0.75rem;">Carbs (g)</label>
+                <input type="number" id="food-carbs" class="input-glass" placeholder="Opt." min="0" max="500">
+              </div>
+              <div class="form-group">
+                <label for="food-fat" style="font-size:0.75rem;">Fat (g)</label>
+                <input type="number" id="food-fat" class="input-glass" placeholder="Opt." min="0" max="500">
+              </div>
+            </div>
+          </form>
+        </div>
+        
+        <!-- MEAL CATEGORIES LISTS -->
+        
+        <!-- Breakfast Card -->
+        <div class="meal-category-card" data-category="breakfast">
+          <div class="meal-header">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              Breakfast
+            </h4>
+            <span class="meal-calories-badge"><span id="breakfast-kcal">0</span> kcal</span>
+          </div>
+          <ul class="food-list" id="breakfast-list">
+            <li class="empty-meal-msg">No breakfast items logged yet.</li>
+          </ul>
+        </div>
+        
+        <!-- Lunch Card -->
+        <div class="meal-category-card" data-category="lunch">
+          <div class="meal-header">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+              Lunch
+            </h4>
+            <span class="meal-calories-badge"><span id="lunch-kcal">0</span> kcal</span>
+          </div>
+          <ul class="food-list" id="lunch-list">
+            <li class="empty-meal-msg">No lunch items logged yet.</li>
+          </ul>
+        </div>
+        
+        <!-- Dinner Card -->
+        <div class="meal-category-card" data-category="dinner">
+          <div class="meal-header">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+              Dinner
+            </h4>
+            <span class="meal-calories-badge"><span id="dinner-kcal">0</span> kcal</span>
+          </div>
+          <ul class="food-list" id="dinner-list">
+            <li class="empty-meal-msg">No dinner items logged yet.</li>
+          </ul>
+        </div>
+        
+        <!-- Snacks Card -->
+        <div class="meal-category-card" data-category="snacks">
+          <div class="meal-header">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12h8"/>
+              </svg>
+              Snacks
+            </h4>
+            <span class="meal-calories-badge"><span id="snacks-kcal">0</span> kcal</span>
+          </div>
+          <ul class="food-list" id="snacks-list">
+            <li class="empty-meal-msg">No snacks logged yet.</li>
+          </ul>
+        </div>
+        
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Section 4: Why FitFree? Comparison Section -->
+  <section id="why-us" class="section scroll-reveal">
+    <div class="section-header">
+      <h2 class="section-title">Why FitFree?</h2>
+      <p class="section-subtitle">How we stack up against heavy corporate subscription models in 2026. Zero paywalls, zero account logins required.</p>
+    </div>
+    
+    <div class="table-responsive scroll-reveal">
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>Features Offered</th>
+            <th class="highlight">FitFree (Free)</th>
+            <th>MyFitnessPal Premium</th>
+            <th>Fitbod Tracker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feature-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--text-main);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              6+ Premium Calculators
+            </td>
+            <td class="highlight">Included (Instant)</td>
+            <td>Locked behind Paywall</td>
+            <td>Not Included</td>
+          </tr>
+          <tr>
+            <td class="feature-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--text-main);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Daily Calorie Tracking
+            </td>
+            <td class="highlight">Included (Local Store)</td>
+            <td>$19.99 / mo</td>
+            <td>$12.99 / mo</td>
+          </tr>
+          <tr>
+            <td class="feature-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--text-main);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Custom Goals & Target Setting
+            </td>
+            <td class="highlight">Free</td>
+            <td>Requires Premium</td>
+            <td>Locked</td>
+          </tr>
+          <tr>
+            <td class="feature-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--text-main);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              No Ads / Private Client-side Storage
+            </td>
+            <td class="highlight">True (Zero Ads)</td>
+            <td class="feature-x">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-secondary);">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Heavy Tracking & Ads
+            </td>
+            <td class="feature-x">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-secondary);">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cloud Login Mandatory
+            </td>
+          </tr>
+          <tr>
+            <td class="feature-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--text-main);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Macro Splitting Matrix
+            </td>
+            <td class="highlight">Included (Devine model)</td>
+            <td>Locked Behind Paywall</td>
+            <td>Not Included</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700; color: var(--text-main);">Monthly Charge</td>
+            <td class="highlight" style="font-size: 1.15rem; color: var(--text-main);">$0.00 (Free Forever)</td>
+            <td>$19.99</td>
+            <td>$12.99</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Minimal Glass Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <a href="#" class="footer-logo">FitFree</a>
+      <p class="footer-tagline">FitFree — Built for everyone. Priced for everyone — free.</p>
+      
+      <ul class="footer-nav">
+        <li><a href="#calculators">Calculators</a></li>
+        <li><a href="#tracker">Tracker</a></li>
+        <li><a href="#why-us">Comparison</a></li>
+      </ul>
+      
+      <div class="footer-divider"></div>
+      
+      <div class="footer-copyright">
+        &copy; 2026 FitFree. All computations processed client-side. No user data stored.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Premium Application Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
